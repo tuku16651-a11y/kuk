@@ -1,216 +1,96 @@
 /* =============================================
-   SUSHI KATANA — APP.JS
+   KUKAH — APP.JS
    ============================================= */
 
 'use strict';
 
 // ─── Constants ───────────────────────────────
 const WA_NUMBER = '994559406018';
-const PAGE_SCROLL_MAP = {};   // page -> scrollY before leaving
+const PAGE_SCROLL_MAP = {};
 let currentPage = 'home';
 let currentModalProduct = null;
 let currentVacancy = null;
 let cart = [];
 
+const PRODUCT_IMG = 'images/product.jpg';
+
 // ─── DATA ─────────────────────────────────────
 
 const menuData = {
-  sets: [
-    {
-      id: 's1',
-      name: 'Set N1 — Super Təklif',
-      desc: '70 əd. müxtəlif suşi + 1L Coca-Cola pulsuz! Böyük yığıncaqlar üçün ideal seçim.',
-      price: 29,
-      weight: '70 əd. + 1L Cola',
-      img: 'images/set-n1.jpg',
-      badge: 'Super Təklif'
-    },
-    {
-      id: 's2',
-      name: 'Set N3',
-      desc: '30 əd. müxtəlif suşi — California, Philadelphia, Hot Crab, Hot Salmon, Baked, Maki daxildir.',
-      price: 19,
-      weight: '30 əd.',
-      img: 'images/set-n3.jpg',
-      badge: 'Populyar'
-    },
-    {
-      id: 's3',
-      name: 'Sushi Premium Set',
-      desc: 'Klassik Nigiri, Maki, California Roll — hər şey bir yerdə. Suşi sevənlər üçün ideal set.',
-      price: 29,
-      weight: '6 növ, hər birindən',
-      img: 'images/menu-hero.jpg',
-      badge: 'Klassik'
-    }
+  coffee: [
+    { id: 'c1',  name: 'Espresso',           desc: 'Klassik İtalyan stili güclü espresso.',                            price: 3.5, weight: 'S', img: PRODUCT_IMG },
+    { id: 'c2',  name: 'Espresso Macchiato', desc: 'Espresso üzərinə kiçik miqdarda süd köpüyü.',                     price: 4,   weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c3',  name: 'Turkish Coffee',     desc: 'Ənənəvi türk qəhvəsi, zərif şəkildə hazırlanmış.',               price: 4.5, weight: 'S', img: PRODUCT_IMG },
+    { id: 'c4',  name: 'Americano',          desc: 'Espresso və isti su ilə hazırlanmış geniş qəhvə.',               price: 5,   weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c5',  name: 'Cortado',            desc: 'Espresso ilə bərabər hissədə isti süd.',                         price: 4.5, weight: 'S', img: PRODUCT_IMG },
+    { id: 'c6',  name: 'Flat White',         desc: 'Güclü espresso üzərinə nazik süd köpüyü.',                      price: 6,   weight: 'S', img: PRODUCT_IMG },
+    { id: 'c7',  name: 'Cappuccino',         desc: 'Espresso, buxarlanmış süd və qalın süd köpüyü.',                 price: 6,   weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c8',  name: 'Latte',              desc: 'Espresso ilə bol buxarlanmış süd, yüngül köpük.',               price: 6,   weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c9',  name: 'Cherry Latte',       desc: 'Gilas siropu əlavəli xüsusi latte.',                             price: 6.5, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c10', name: 'Coconut Latte',      desc: 'Hintqozu südü ilə hazırlanmış tropik latte.',                   price: 6.5, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c11', name: 'Matcha Latte',       desc: 'Premium yaşıl çay tozu ilə hazırlanmış sağlam latte.',          price: 6.5, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c12', name: 'Caramel Macchiato',  desc: 'Espresso, buxarlanmış süd və karamel siropu.',                  price: 6.5, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c13', name: 'Mocha',              desc: 'Espresso, şokolad siropu və buxarlanmış süd.',                  price: 6.5, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c14', name: 'White Mocha',        desc: 'Ağ şokolad siropu ilə hazırlanmış yumşaq mocha.',               price: 6.5, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c15', name: 'Raf',                desc: 'Espresso, krem və vanilin şəkəri ilə xüsusi içki.',             price: 6.9, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c16', name: 'Lavender Raf',       desc: 'Lavanda aromalı kremlə hazırlanmış xüsusi raf.',                price: 7.5, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c17', name: 'Borgia Coffee',      desc: 'Portağal qabığı ilə zənginləşdirilmiş xüsusi qəhvə.',           price: 6.9, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c18', name: 'Chai Tea',           desc: 'Ədviyyatlı çay qarışığı və buxarlanmış süd.',                   price: 5.9, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c19', name: 'Hot Chocolate',      desc: 'Kremlə bol şokolad içki.',                                       price: 6.5, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c20', name: 'Hot White Chocolate',desc: 'Ağ şokolad kremlə yumşaq isti içki.',                           price: 6.5, weight: 'S/M', img: PRODUCT_IMG },
+    { id: 'c21', name: 'Hot Cocoa',          desc: 'Klassik kakao, isti süd ilə hazırlanmış.',                       price: 5.5, weight: 'S/M', img: PRODUCT_IMG }
   ],
-  rolls: [
-    {
-      id: 'r1',
-      name: 'California Roll',
-      desc: 'Krab əti, avokado, salatalıq, tobiko kürüsü ilə hazırlanmış klassik uramaki roll.',
-      price: 8,
-      weight: '8 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'r2',
-      name: 'Philadelphia Roll',
-      desc: 'Krem pendir, somon, avokado ilə hazırlanmış zəngin dadlı uramaki roll.',
-      price: 9,
-      weight: '8 əd.',
-      img: 'images/gallery1.jpg'
-    },
-    {
-      id: 'r3',
-      name: 'Hot Crab Roll',
-      desc: 'İsti qızardılmış krab içlikli, xüsusi Katana sousu ilə servis edilən roll.',
-      price: 8,
-      weight: '8 əd.',
-      img: 'images/set-n3.jpg'
-    },
-    {
-      id: 'r4',
-      name: 'Hot Salmon Roll',
-      desc: 'Qızardılmış somon içlikli, wasabi mayonezi ilə servis edilən isti roll.',
-      price: 8,
-      weight: '8 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'r5',
-      name: 'Baked Roll',
-      desc: 'Fırında bişirilmiş, kremli pendir sousu ilə örtülmüş xüsusi Katana rollları.',
-      price: 9,
-      weight: '8 əd.',
-      img: 'images/gallery1.jpg'
-    },
-    {
-      id: 'r6',
-      name: 'Spicy Tuna Roll',
-      desc: 'Ədviyyatlı ton balığı, xiyar, sriracha mayonezi ilə hazırlanmış qızğın roll.',
-      price: 9,
-      weight: '8 əd.',
-      img: 'images/set-n3.jpg'
-    },
-    {
-      id: 'r7',
-      name: 'Dragon Roll',
-      desc: 'Karides tempura, avokado, unagi sousu ilə hazırlanmış vizual cəhətdən möhtəşəm roll.',
-      price: 11,
-      weight: '8 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'r8',
-      name: 'Rainbow Roll',
-      desc: 'Krab, avokado California rollu üzərinə somon, ton balığı, karides diləmləri ilə.',
-      price: 12,
-      weight: '8 əd.',
-      img: 'images/gallery1.jpg'
-    }
+  iced: [
+    { id: 'i1',  name: 'Iced Americano',           desc: 'Soyuq buzlu Americano, serinləyici klassik qəhvə.',             price: 6,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'i2',  name: 'Iced Latte',               desc: 'Espresso, süd və buz ilə hazırlanmış soyuq latte.',             price: 7,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'i3',  name: 'Iced Cappuccino',           desc: 'Soyuq espresso, süd köpüyü və buz.',                           price: 7,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'i4',  name: 'Iced Raf',                  desc: 'Soyuq krem, espresso və vanilin siropu ilə.',                  price: 8,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'i5',  name: 'Iced Mocha',               desc: 'Soyuq espresso, şokolad siropu və süd.',                       price: 7.5, weight: 'M', img: PRODUCT_IMG },
+    { id: 'i6',  name: 'Iced White Mocha',         desc: 'Ağ şokolad siropu ilə soyuq mocha.',                           price: 7.5, weight: 'M', img: PRODUCT_IMG },
+    { id: 'i7',  name: 'Iced Caramel Macchiato',   desc: 'Buzlu karamel macchiato, şirin və dadlı.',                     price: 7.5, weight: 'M', img: PRODUCT_IMG },
+    { id: 'i8',  name: 'Iced Matcha',              desc: 'Premium matcha tozu, süd və buz ilə hazırlanmış.',             price: 8,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'i9',  name: 'Glissé',                   desc: 'Xüsusi soyuq qəhvə — incə dadlı buzlu içki.',                  price: 8,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'i10', name: 'Affogato',                  desc: 'Dondurma üzərinə tökülmüş isti espresso.',                     price: 8,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'i11', name: 'Iced BumbleBee Coffee',    desc: 'Bal və narıncı lemon siropu ilə xüsusi soyuq qəhvə.',          price: 9.5, weight: 'M', img: PRODUCT_IMG, badge: 'Xüsusi' }
   ],
-  nigiri: [
-    {
-      id: 'n1',
-      name: 'Somon Nigiri',
-      desc: 'Təzə Atlantik somonundan hazırlanmış, əl ilə yoğurulmuş pirinc üzərində nigiri.',
-      price: 5,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'n2',
-      name: 'Ton Balığı Nigiri',
-      desc: 'Premium Bluefin ton balığından hazırlanmış, xüsusi mari sousu ilə servis.',
-      price: 6,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'n3',
-      name: 'Karides Nigiri',
-      desc: 'Bişirilmiş böyük karides, pirinc üzərində incə nori ilə bağlanmış nigiri.',
-      price: 5,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'n4',
-      name: 'Unagi Nigiri',
-      desc: 'Şirin-şor teriyaki sousu ilə şüyüdlənmiş tərəvəz balığı (unagi) nigiris.',
-      price: 7,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
-    }
+  frappe: [
+    { id: 'f1', name: 'Caramel Frappe',   desc: 'Karamel siropu, buz, süd və espresso ilə blendlənmiş frappe.',   price: 8.2, weight: 'M', img: PRODUCT_IMG },
+    { id: 'f2', name: 'Chocolate Frappe', desc: 'Şokolad siropu, buz və kremlə hazırlanmış soyuq frappe.',        price: 8.2, weight: 'M', img: PRODUCT_IMG },
+    { id: 'f3', name: 'Vanilla Frappe',   desc: 'Vanilin siropu, buz, süd ilə yumşaq blendlənmiş frappe.',        price: 8.2, weight: 'M', img: PRODUCT_IMG }
   ],
-  maki: [
-    {
-      id: 'm1',
-      name: 'Maki Salmon',
-      desc: 'Təzə somon və nori dərinliyindən hazırlanmış sadə, lakin dadlı klassik maki rollları.',
-      price: 5,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'm2',
-      name: 'Maki Ton Balığı',
-      desc: 'Premium ton balığı ilə hazırlanmış ənənəvi Yapon maki rollları.',
-      price: 5,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'm3',
-      name: 'Maki Xiyar',
-      desc: 'Kappa maki — vegeterian seçimi, təzə xiyar ilə hazırlanmış yüngül maki rollları.',
-      price: 4,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'm4',
-      name: 'Maki Avokado',
-      desc: 'Kremli avokado ilə hazırlanmış bitki əsaslı yüngül maki rollları.',
-      price: 4,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
-    }
+  milkshake: [
+    { id: 'ms1', name: 'Kukah Specials Milkshake', desc: 'Kukah-ın özəl resepti ilə hazırlanmış xüsusi milkshake.',   price: 8.5, weight: 'M', img: PRODUCT_IMG, badge: 'Xüsusi' },
+    { id: 'ms2', name: 'Caramel Milkshake',         desc: 'Karamel siropu ilə hazırlanmış şirin milkshake.',           price: 8,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'ms3', name: 'Chocolate Milkshake',       desc: 'Şokolad ilə hazırlanmış klassik milkshake.',                price: 8,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'ms4', name: 'Vanilla Milkshake',         desc: 'Vanilin aromalı yumşaq milkshake.',                         price: 8,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'ms5', name: 'Banana Milkshake',          desc: 'Təzə banan ilə hazırlanmış kremlü milkshake.',              price: 8,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'ms6', name: 'Strawberry Milkshake',      desc: 'Çiyələk siropu ilə hazırlanmış dadlı milkshake.',           price: 8,   weight: 'M', img: PRODUCT_IMG },
+    { id: 'ms7', name: 'Oreo Milkshake',            desc: 'Oreo peçenye ilə hazırlanmış populyar milkshake.',          price: 8.5, weight: 'M', img: PRODUCT_IMG, badge: 'Populyar' }
   ],
-  drinks: [
-    {
-      id: 'd1',
-      name: 'Coca-Cola',
-      desc: 'Klassik Coca-Cola — suşi ilə mükəmməl cütlük.',
-      price: 2,
-      weight: '0.33L',
-      img: 'images/set-n1.jpg'
-    },
-    {
-      id: 'd2',
-      name: 'Coca-Cola 1L',
-      desc: 'Böyük Coca-Cola, setlər üçün ideal seçim.',
-      price: 4,
-      weight: '1L',
-      img: 'images/set-n1.jpg'
-    },
-    {
-      id: 'd3',
-      name: 'Yaşıl Çay',
-      desc: 'Ənənəvi Yapon yaşıl çayı — suşi ilə klassik kombinasiya.',
-      price: 3,
-      weight: '400ml',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'd4',
-      name: 'Miso Şorba',
-      desc: 'Ənənəvi Yapon miso şorbasıı, tofu və dəniz yosunu ilə.',
-      price: 4,
-      weight: '350ml',
-      img: 'images/menu-hero.jpg'
-    }
+  tea: [
+    { id: 't1', name: 'Earl Grey Tea',      desc: 'Bergamot aromalı klassik qara çay, 350ml.',       price: 3.7, weight: '350ml', img: PRODUCT_IMG },
+    { id: 't2', name: 'Flavored Black Tea', desc: 'Müxtəlif meyvə əlavəli qara çay, 350ml.',         price: 3.8, weight: '350ml', img: PRODUCT_IMG },
+    { id: 't3', name: 'Green Tea',          desc: 'Klassik yaşıl çay, yüngül və sağlam, 350ml.',     price: 3.9, weight: '350ml', img: PRODUCT_IMG },
+    { id: 't4', name: 'Jasmine Tea',        desc: 'Yasəmən çiçəyi ilə hazırlanmış ətirli çay.',      price: 3.9, weight: '350ml', img: PRODUCT_IMG },
+    { id: 't5', name: 'Fruit Tea',          desc: 'Təzə meyvələrlə hazırlanmış müxtəlif meyvə çayı.',price: 3.9, weight: '350ml', img: PRODUCT_IMG },
+    { id: 't6', name: 'Herbal Temptation',  desc: 'Müxtəlif otlar ilə hazırlanmış xüsusi bitki çayı.',price: 4.5,weight: '350ml', img: PRODUCT_IMG },
+    { id: 't7', name: 'Pu-Erh Tea',         desc: 'Fermentasiya olunmuş premium Pu-Erh çayı.',       price: 4.9, weight: '350ml', img: PRODUCT_IMG }
+  ],
+  lemonade: [
+    { id: 'l1', name: 'Kukah Specials',        desc: 'Kukah-ın özəl limonad resepti — gizli formula!',          price: 7.7, weight: 'M', img: PRODUCT_IMG, badge: 'Xüsusi' },
+    { id: 'l2', name: 'Tropical Vibes',        desc: 'Tropik meyvələr ilə hazırlanmış serinləyici limonad.',    price: 7.7, weight: 'M', img: PRODUCT_IMG },
+    { id: 'l3', name: 'Sweet Berries',         desc: 'Gilas və meyvə qarışığı ilə şirin limonad.',              price: 7.7, weight: 'M', img: PRODUCT_IMG },
+    { id: 'l4', name: 'Fresh & Cool',          desc: 'Nane və limonla serinləyici klassik limonad.',            price: 7.7, weight: 'M', img: PRODUCT_IMG },
+    { id: 'l5', name: 'Sweet Mood',            desc: 'Şirin əhval-ruhiyyəsi üçün xüsusi limonad.',              price: 7.7, weight: 'M', img: PRODUCT_IMG },
+    { id: 'l6', name: 'Your Mood, Your Lemonade', desc: 'Özünüzə uyğun limonadı seçin — yaradıcı qarışıq.',    price: 7.7, weight: 'M', img: PRODUCT_IMG },
+    { id: 'l7', name: 'Iced Tea',              desc: 'Soyuq buzlu çay — yüngül və serinləyici.',                price: 6.5, weight: 'M', img: PRODUCT_IMG }
+  ],
+  extra: [
+    { id: 'e1', name: 'Milk',              desc: 'Əlavə süd porsiyası.',                    price: 1,   weight: 'porsiya', img: PRODUCT_IMG },
+    { id: 'e2', name: 'Alternative Milk',  desc: 'Badam, soya və ya yulaf südü alternativ.',price: 2.5, weight: 'porsiya', img: PRODUCT_IMG },
+    { id: 'e3', name: 'Syrup',             desc: 'Müxtəlif dadlı siroplar.',                price: 1.5, weight: 'porsiya', img: PRODUCT_IMG },
+    { id: 'e4', name: 'Espresso Shot',     desc: 'Əlavə espresso şotu.',                    price: 2,   weight: '1 şot',  img: PRODUCT_IMG },
+    { id: 'e5', name: 'Whipped Cream',     desc: 'Çalınmış xam qaymaq əlavəsi.',            price: 1.5, weight: 'porsiya', img: PRODUCT_IMG }
   ]
 };
 
@@ -229,7 +109,7 @@ const faqData = [
   },
   {
     q: 'Allergenləri nəzərə alırsınızmı?',
-    a: 'Bəli, biz allergen məlumatlarını çox ciddi qəbul edirik. Sifarişinizi verərkən xüsusi diet tələblərinizi qeyd etdikdə aşpazımız uyğun hazırlayacaq.'
+    a: 'Bəli, biz allergen məlumatlarını çox ciddi qəbul edirik. Sifarişinizi verərkən xüsusi diet tələblərinizi qeyd etdikdə barista uyğun hazırlayacaq.'
   },
   {
     q: 'Ödəniş üsulları hansılardır?',
@@ -241,25 +121,25 @@ const faqData = [
   },
   {
     q: 'Qablaşdırma necədir? Eco-friendlydir?',
-    a: 'Biz ekoloji cəhətdən təmiz, geri dönüşümlü qablaşdırma materiallarından istifadə edirik. Soyuducu paketlər suşini çatdırılma zamanı ən təzə vəziyyətdə saxlayır.'
+    a: 'Biz ekoloji cəhətdən təmiz, geri dönüşümlü qablaşdırma materiallarından istifadə edirik. Kukimlər ən təzə vəziyyətdə çatdırılır.'
   },
   {
-    q: 'Restoranın iş saatları necədir?',
-    a: 'B.E – Cümə: 10:00–23:00 | Şənbə: 10:00–24:00 | Bazar: 11:00–23:00. Çatdırılma xidməti restoran iş saatları daxilindədir.'
+    q: 'Kafenin iş saatları necədir?',
+    a: 'B.E – Cümə: 10:00–23:00 | Şənbə: 10:00–24:00 | Bazar: 11:00–23:00. Çatdırılma xidməti iş saatları daxilindədir.'
   }
 ];
 
 const vacanciesData = [
   {
     id: 'v1',
-    icon: '🍱',
-    title: 'Suşi Ustad (Itamae)',
+    icon: '☕',
+    title: 'Barista',
     type: 'Tam Ştat',
-    salary: '800 – 1200 AZN',
+    salary: '700 – 1100 AZN',
     schedule: 'Dəyişən növbə (2/2)',
-    requirements: 'Ən az 1 il suşi hazırlama təcrübəsi, gigiyena sertifikatı',
-    desc: 'Katana mütbəxinə peşəkar suşi ustad axtarırıq. Kreativlik, dəqiqlik və komanda ruhu vacibdir.',
-    duties: 'Menyu maddələrinin hazırlanması, freshness nəzarəti, müştəri sifarişlərinin icrasını'
+    requirements: 'Ən az 1 il barista təcrübəsi, qəhvə bilikləri',
+    desc: 'Kukah komandası üçün peşəkar barista axtarırıq. Kreativlik, dəqiqlik və gülərüz olmaq vacibdir.',
+    duties: 'Qəhvə içkilərinin hazırlanması, müştəri xidməti, kafe təmizliyi'
   },
   {
     id: 'v2',
@@ -280,7 +160,7 @@ const vacanciesData = [
     salary: '600 – 900 AZN',
     schedule: 'Dəyişən növbə',
     requirements: 'Kompüter savadlılığı, ünsiyyət bacarığı, 18+ yaş',
-    desc: 'Müştəri xidmətləri üzrə kassir/operator axtarırıq. Qulaqardına vurmamaq, gülərüz olmaq vacibdir.',
+    desc: 'Müştəri xidmətləri üzrə kassir/operator axtarırıq. Gülərüz olmaq vacibdir.',
     duties: 'Sifarişlərin qəbulu, ödəniş əməliyyatları, müştəri məmnuniyyəti'
   },
   {
@@ -291,8 +171,8 @@ const vacanciesData = [
     salary: '500 – 650 AZN',
     schedule: 'Günlük, 09:00–18:00',
     requirements: 'Gigiyena standartları bilikləri, fiziki hazırlıq',
-    desc: 'Mətbəx və restoran sahəsinin gigiyena standartlarına uyğun saxlanılması üçün işçi axtarırıq.',
-    duties: 'Restoran sahəsinin təmizliyi, sanitariya standartlarına riayət'
+    desc: 'Kafe sahəsinin gigiyena standartlarına uyğun saxlanılması üçün işçi axtarırıq.',
+    duties: 'Kafe sahəsinin təmizliyi, sanitariya standartlarına riayət'
   }
 ];
 
@@ -301,29 +181,21 @@ const vacanciesData = [
 function showPage(pageId) {
   const oldPage = document.getElementById('page-' + currentPage);
   if (oldPage) {
-    // Save scroll position of current page
     PAGE_SCROLL_MAP[currentPage] = window.scrollY;
     oldPage.classList.remove('active');
   }
-
   currentPage = pageId;
-
   const newPage = document.getElementById('page-' + pageId);
   if (!newPage) return;
   newPage.classList.add('active');
-
-  // Update nav active state
   document.querySelectorAll('.nav-link').forEach(link => {
     link.classList.toggle('active', link.dataset.page === pageId);
   });
-
-  // Restore scroll position for the new page
   const savedScroll = PAGE_SCROLL_MAP[pageId] || 0;
   window.scrollTo({ top: savedScroll, behavior: 'instant' });
 }
 
 function goBack() {
-  // Save current scroll
   PAGE_SCROLL_MAP[currentPage] = window.scrollY;
   showPage('home');
 }
@@ -352,7 +224,6 @@ function toggleCart() {
 function addToCart(productId) {
   const product = findProduct(productId);
   if (!product) return;
-
   const existing = cart.find(item => item.id === productId);
   if (existing) {
     existing.qty++;
@@ -402,13 +273,12 @@ function renderCart() {
   const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 
   countEl.textContent = totalItems;
-  totalEl.textContent = totalPrice + ' AZN';
+  totalEl.textContent = totalPrice.toFixed(2) + ' AZN';
 
   const isEmpty = cart.length === 0;
   emptyEl.style.display = isEmpty ? 'flex' : 'none';
   footerEl.style.display = isEmpty ? 'none' : 'block';
 
-  // Remove old items (not the empty notice)
   const existingItems = itemsEl.querySelectorAll('.cart-item');
   existingItems.forEach(el => el.remove());
 
@@ -416,10 +286,10 @@ function renderCart() {
     const div = document.createElement('div');
     div.className = 'cart-item';
     div.innerHTML = `
-      <img class="cart-item-img" src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/menu-hero.jpg'" />
+      <img class="cart-item-img" src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/product.jpg'" />
       <div class="cart-item-info">
         <div class="cart-item-name">${escHtml(item.name)}</div>
-        <div class="cart-item-price">${item.price * item.qty} AZN</div>
+        <div class="cart-item-price">${(item.price * item.qty).toFixed(2)} AZN</div>
       </div>
       <div class="cart-item-controls">
         <button class="qty-btn" onclick="changeQty('${item.id}',-1)" aria-label="Azalt">−</button>
@@ -434,24 +304,22 @@ function renderCart() {
 function bumpCartCount() {
   const el = document.getElementById('cartCount');
   el.classList.remove('bump');
-  void el.offsetWidth; // reflow
+  void el.offsetWidth;
   el.classList.add('bump');
   setTimeout(() => el.classList.remove('bump'), 300);
 }
 
 function sendOrder() {
   if (cart.length === 0) return;
-
-  let msg = '🍱 *YENİ SİFARİŞ — Sushi Katana*\n\n';
+  let msg = '☕ *YENİ SİFARİŞ — Kukah*\n\n';
   msg += '━━━━━━━━━━━━━━━━━━━━\n';
   cart.forEach((item, idx) => {
-    msg += `${idx + 1}. ${item.name}\n   ${item.qty} × ${item.price} AZN = ${item.qty * item.price} AZN\n`;
+    msg += `${idx + 1}. ${item.name}\n   ${item.qty} × ${item.price} AZN = ${(item.qty * item.price).toFixed(2)} AZN\n`;
   });
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
   msg += '━━━━━━━━━━━━━━━━━━━━\n';
-  msg += `💰 *CƏMİ: ${total} AZN*\n\n`;
+  msg += `💰 *CƏMİ: ${total.toFixed(2)} AZN*\n\n`;
   msg += '📍 Çatdırılma ünvanınızı yazın.';
-
   const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank', 'noopener,noreferrer');
 }
@@ -477,7 +345,7 @@ function renderMenuGrids() {
       card.innerHTML = `
         <div class="menu-card-img">
           ${badgeHtml}
-          <img src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/menu-hero.jpg'" />
+          <img src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/product.jpg'" />
         </div>
         <div class="menu-card-body">
           <div class="menu-card-name">${escHtml(item.name)}</div>
@@ -532,7 +400,7 @@ function closeProductModalBtn() {
 
 function renderFaq() {
   const list = document.getElementById('faqList');
-  faqData.forEach((item, i) => {
+  faqData.forEach(item => {
     const el = document.createElement('div');
     el.className = 'faq-item';
     el.innerHTML = `
@@ -551,7 +419,6 @@ function renderFaq() {
 function toggleFaq(btn) {
   const item = btn.closest('.faq-item');
   const isOpen = item.classList.contains('open');
-  // Close all
   document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
   if (!isOpen) item.classList.add('open');
 }
@@ -587,7 +454,6 @@ function openVacancyModal(v) {
   document.getElementById('vacancyModalIcon').textContent = v.icon;
   document.getElementById('vacancyModalTitle').textContent = v.title;
   document.getElementById('vacancyModalType').textContent = v.type;
-
   const detailsEl = document.getElementById('vacancyModalDetails');
   detailsEl.innerHTML = `
     <div class="vacancy-detail-row"><span class="vacancy-detail-label">💰 Maaş:</span><span class="vacancy-detail-value">${escHtml(v.salary)}</span></div>
@@ -595,7 +461,6 @@ function openVacancyModal(v) {
     <div class="vacancy-detail-row"><span class="vacancy-detail-label">📋 Tələblər:</span><span class="vacancy-detail-value">${escHtml(v.requirements)}</span></div>
     <div class="vacancy-detail-row"><span class="vacancy-detail-label">📝 Vəzifələr:</span><span class="vacancy-detail-value">${escHtml(v.duties)}</span></div>
   `;
-
   document.getElementById('vacancyModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -611,7 +476,7 @@ function closeVacancyModalBtn() {
 
 function applyVacancy() {
   if (!currentVacancy) return;
-  const msg = `👋 *Vakansiyaya Müraciət — Sushi Katana*\n\n🔹 *Vəzifə:* ${currentVacancy.title}\n🔹 *İş rejimi:* ${currentVacancy.type}\n\nSalam! Bu vakansiya ilə maraqlanıram. Əlaqə saxlamaq istəyirəm.`;
+  const msg = `👋 *Vakansiyaya Müraciət — Kukah*\n\n🔹 *Vəzifə:* ${currentVacancy.title}\n🔹 *İş rejimi:* ${currentVacancy.type}\n\nSalam! Bu vakansiya ilə maraqlanıram. Əlaqə saxlamaq istəyirəm.`;
   window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 }
 
@@ -619,12 +484,12 @@ function applyVacancy() {
 
 function submitReservation(e) {
   e.preventDefault();
-  const name    = document.getElementById('resName').value.trim();
-  const phone   = document.getElementById('resPhone').value.trim();
-  const date    = document.getElementById('resDate').value;
-  const time    = document.getElementById('resTime').value;
-  const guests  = document.getElementById('resGuests').value;
-  const note    = document.getElementById('resNote').value.trim();
+  const name   = document.getElementById('resName').value.trim();
+  const phone  = document.getElementById('resPhone').value.trim();
+  const date   = document.getElementById('resDate').value;
+  const time   = document.getElementById('resTime').value;
+  const guests = document.getElementById('resGuests').value;
+  const note   = document.getElementById('resNote').value.trim();
 
   if (!name || !phone || !date || !time || !guests) {
     showToast('Zəhmət olmasa bütün məcburi xanaları doldurun!');
@@ -632,7 +497,7 @@ function submitReservation(e) {
   }
 
   const formattedDate = formatDate(date);
-  let msg = `📅 *REZERVASIYA — Sushi Katana*\n\n`;
+  let msg = `📅 *REZERVASIYA — Kukah*\n\n`;
   msg += `━━━━━━━━━━━━━━━━━━━━\n`;
   msg += `👤 *Ad, Soyad:* ${name}\n`;
   msg += `📞 *Telefon:* ${phone}\n`;
@@ -718,8 +583,6 @@ document.addEventListener('DOMContentLoaded', function() {
   renderFaq();
   renderVacancies();
   renderCart();
-
-  // Set min date for reservation to today
   const today = new Date().toISOString().split('T')[0];
   const resDate = document.getElementById('resDate');
   if (resDate) resDate.min = today;
